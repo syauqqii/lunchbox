@@ -1,0 +1,273 @@
+# Realtime Office Lunch Ordering Web App - Full MVP
+
+## Tech Stack
+- **Frontend:** React + Vite + TailwindCSS + shadcn/ui
+- **Backend:** Golang Fiber
+- **Database:** PostgreSQL
+- **Realtime:** WebSocket (native Fiber WebSocket)
+- **Auth:** JWT-based, multiple admin accounts stored in DB
+- **Deployment:** Manual run on VPS (no Docker). Backend as systemd service, frontend served via Nginx static build.
+
+---
+
+## Deliverables Expected
+Generate a **full working MVP** - code must be ready to run with `docker compose up`. Include:
+
+1. Full folder structure (monorepo: `/frontend`, `/backend`)
+2. PostgreSQL schema + migration files (raw SQL in `/migrations`)
+3. `.env.example` for all environments
+4. Backend: all REST API handlers + WebSocket hub
+5. Frontend: all pages/components, state management, i18n setup
+6. Seed script: default admin account + sample buyers
+7. `README.md` with manual run instructions:
+   - Backend: `go run main.go` or `go build && ./app`
+   - Frontend: `npm run build` → serve `/dist` with Nginx
+   - PostgreSQL: manual install + `psql` migration steps
+   - Nginx config example (reverse proxy `/api` and `/ws` to backend)
+
+---
+
+## Authentication
+- Multiple admin accounts stored in PostgreSQL (`admins` table)
+- JWT login (`POST /api/auth/login`) → token stored in `localStorage`
+- Protected routes: admin panel, session management, buyer management
+- Non-admin: no login required, name selected from predefined buyer list
+
+---
+
+## Roles
+
+### Admin
+- Login with email + password (JWT)
+- Manage admin accounts (create/delete)
+- Manage buyer list (CRUD)
+- Manage sessions (create, open, close with reason)
+- Track & update order status per item
+- Mark change/return as settled
+- Configure app settings (theme, language, dark mode)
+
+### Non-Admin
+- No login. Select name from buyer list dropdown
+- Submit/edit/delete own order (only while session is open)
+- View grouped orders (realtime)
+- View history tab
+
+---
+
+## Data Models (PostgreSQL)
+
+```sql
+-- admins
+id, email, password_hash, name, created_at
+
+-- buyers
+id, name, active, created_at
+
+-- sessions
+id, title, date, status (open/closed), close_reason, created_at
+
+-- orders
+id, session_id, buyer_id, payment_amount, change_returned (bool), 
+status (ordered/bought/on_delivery/arrived/distributed), created_at, updated_at
+
+-- order_items
+id, order_id, menu_name, variants (text[]), notes, quantity, price
+
+-- history_log (immutable, insert-only)
+id, session_id, buyer_id, buyer_name_snapshot, session_title_snapshot,
+items_snapshot (jsonb), payment_amount, change_returned, created_at
+
+-- menu_suggestions
+id, name, use_count, last_used_at
+```
+
+---
+
+## REST API Design
+
+```
+POST   /api/auth/login
+POST   /api/auth/logout
+
+GET    /api/buyers
+POST   /api/buyers          [admin]
+DELETE /api/buyers/:id      [admin]
+
+GET    /api/sessions
+POST   /api/sessions        [admin]
+PATCH  /api/sessions/:id    [admin]  (open/close/update)
+
+GET    /api/sessions/:id/orders
+POST   /api/orders
+PUT    /api/orders/:id
+DELETE /api/orders/:id
+PATCH  /api/orders/:id/status     [admin]
+PATCH  /api/orders/:id/change     [admin]
+
+GET    /api/history
+GET    /api/menu-suggestions?q=
+
+GET    /ws  (WebSocket upgrade)
+```
+
+---
+
+## WebSocket Event Structure
+
+All events follow:
+```json
+{ "event": "EVENT_NAME", "payload": { ... } }
+```
+
+Events:
+```
+order.created       → { order }
+order.updated       → { order }
+order.deleted       → { order_id }
+order.status        → { order_id, status }
+order.change        → { order_id, change_returned }
+session.updated     → { session }
+history.created     → { history_entry }
+```
+
+Server broadcasts to all connected clients on every mutation.
+
+---
+
+## Grouped Order Algorithm
+
+Backend endpoint `GET /api/sessions/:id/orders/grouped`:
+- Normalize menu name (lowercase + trim)
+- Group `order_items` by `menu_name`
+- Each group contains: list of buyers + their variants/notes
+
+```go
+type GroupedItem struct {
+  MenuName string
+  Entries  []struct {
+    BuyerName string
+    Variants  []string
+    Notes     string
+    Quantity  int
+  }
+}
+```
+
+---
+
+## Autocomplete Algorithm
+
+- On every `order_item` save → upsert `menu_suggestions` (increment `use_count`)
+- `GET /api/menu-suggestions?q=so` → `WHERE name ILIKE 'so%' ORDER BY use_count DESC LIMIT 8`
+- Frontend: debounce 300ms, show dropdown on ≥2 chars
+
+---
+
+## History / Audit Log
+
+- Trigger on order save: insert into `history_log` with full snapshot (JSONB)
+- **Immutable**: no UPDATE/DELETE on `history_log` table
+- `buyer_name_snapshot` & `session_title_snapshot` stored as plain text (prevent reference loss)
+
+---
+
+## Session Close Banner
+
+When session is `closed`, non-admin UI shows a full-screen overlay:
+
+```
+[ 28 Mei 2026 ]
+[ MAKAN SIANG GRATIS DI SOLARIA ]
+```
+
+Large bold text, centered, covers the order form entirely. Still allow viewing grouped orders and history.
+
+---
+
+## Frontend Pages & Components
+
+```
+/                   → Session selector → redirect to /session/:id
+/session/:id        → Main page (tabs: Order Form | Grouped | History)
+/admin/login        → Admin login
+/admin              → Dashboard (stats: participants, food count, spending)
+/admin/sessions     → Session management
+/admin/buyers       → Buyer management
+/admin/accounts     → Admin account management
+/admin/settings     → Theme, language, dark mode
+```
+
+State management: **Zustand** (orders, session, buyers, websocket status)
+
+---
+
+## i18n
+
+Use `react-i18next`. Support:
+- `id` – Indonesian (default)
+- `en` – English
+- `ja` – Japanese
+- `zh` – Chinese (Simplified)
+
+All UI strings must use translation keys. Provide full `id.json` + `en.json` at minimum.
+
+---
+
+## Dashboard Stats
+
+Display:
+- Total participants (unique buyers with orders)
+- Total food items ordered
+- Total drink items ordered (tag items with `category`: food/drink)
+- Total spending (sum of all `price * quantity`)
+- Grouped menu chart (bar/list)
+
+---
+
+## Deployment (No Docker)
+
+- **Backend:** Go binary, run as systemd service on VPS. Listens on `localhost:8080`.
+- **Frontend:** `npm run build` → `/dist` served by Nginx as static files.
+- **Nginx:** Reverse proxy `/api/*` and `/ws` to `localhost:8080`. Include working Nginx config in README.
+- **PostgreSQL:** Native install. Migrations run manually via `psql -f migrations/*.sql`.
+
+---
+
+## Realtime Architecture (WebSocket - Critical)
+
+**This must be implemented as true push-based WebSocket, NOT polling.**
+
+### Backend Hub (Golang)
+
+Implement a central `Hub` struct with:
+```go
+type Hub struct {
+  clients    map[*Client]bool
+  broadcast  chan WSMessage
+  register   chan *Client
+  unregister chan *Client
+}
+```
+- `Hub.Run()` must run in a goroutine - handles register/unregister/broadcast via channels (no mutex on map)
+- Every DB mutation (order create/update/delete, session update, history insert) → calls `hub.broadcast <- message`
+- Each connected browser = one `*Client` with its own `send chan WSMessage`
+
+### Frontend (React)
+
+- Single persistent `useWebSocket` hook (singleton, not per-component)
+- On WS message received → dispatch to Zustand store directly
+- Auto-reconnect with exponential backoff (1s → 2s → 4s → max 30s)
+- Connection status indicator (dot: green=connected, yellow=reconnecting, red=disconnected)
+
+### Guarantee
+Every mutation in the system must update ALL connected clients within <100ms without page refresh. No polling fallback.
+
+---
+
+## Non-Negotiables
+- All code must compile and run manually (`go run` + `npm run dev`)
+- No placeholder functions - implement actual logic
+- WebSocket hub must handle concurrent connections safely (use channels, not mutex on map)
+- JWT middleware must protect all `/admin/*` API routes
+- History log must be append-only (enforce at DB level with trigger or app-level guard)
+- Mobile-first responsive UI
