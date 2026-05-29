@@ -1,0 +1,16 @@
+{
+  "common": { "loading": "加载中...", "save": "保存", "saving": "保存中...", "cancel": "取消", "delete": "删除", "add": "添加", "edit": "编辑", "confirm": "确认", "error": "发生错误", "refresh": "刷新" },
+  "auth": { "adminLogin": "管理员登录", "email": "邮箱", "password": "密码", "login": "登录", "logout": "登出", "invalidCredentials": "邮箱或密码无效" },
+  "nav": { "dashboard": "仪表盘", "sessions": "会话", "buyers": "买家", "accounts": "管理员账号", "settings": "设置" },
+  "home": { "subtitle": "办公室午餐订购系统", "openSessions": "活跃会话", "pastSessions": "历史会话", "noSessions": "暂无会话", "enter": "进入" },
+  "session": { "whoAreYou": "您的姓名:", "selectName": "-- 选择姓名 --", "new": "创建新会话", "title": "会话标题", "create": "创建会话", "close": "关闭会话", "reopen": "重新开启", "closeReason": "关闭原因", "closeReasonRequired": "请填写关闭原因", "status": { "open": "开放", "closed": "已关闭" } },
+  "tabs": { "order": "订单", "grouped": "汇总", "history": "历史" },
+  "order": { "newOrder": "新建订单", "editOrder": "编辑订单", "allOrders": "所有订单", "menuName": "菜单名称", "qty": "数量", "price": "价格", "variants": "变体（逗号分隔）", "notes": "备注", "food": "食物", "drink": "饮料", "addItem": "添加项目", "paymentAmount": "付款金额", "payment": "付款", "changeSettled": "找零已结清", "confirmDelete": "确认删除此订单？", "selectBuyerFirst": "请先选择您的姓名", "menuRequired": "菜单名称不能为空" },
+  "grouped": { "title": "订单汇总", "empty": "暂无订单" },
+  "history": { "title": "历史记录", "empty": "暂无历史" },
+  "buyer": { "name": "买家姓名", "activate": "激活", "deactivate": "停用", "confirmDelete": "确认删除此买家？" },
+  "accounts": { "newAdmin": "添加新管理员", "fullName": "全名", "allFieldsRequired": "所有字段均为必填", "confirmDelete": "确认删除此管理员？" },
+  "settings": { "language": "语言", "theme": "颜色主题", "theme_orange": "橙色", "theme_blue": "蓝色", "theme_green": "绿色", "darkMode": "深色模式", "enableDarkMode": "启用深色模式" },
+  "stats": { "participants": "参与者", "food": "食物总计", "drink": "饮料总计", "spending": "总消费", "menuBreakdown": "菜单明细" },
+  "status": { "ordered": "已下单", "bought": "已购买", "on_delivery": "配送中", "arrived": "已到达", "distributed": "已分发" }
+}

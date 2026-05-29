@@ -1,0 +1,118 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "error": "An error occurred",
+    "refresh": "Refresh"
+  },
+  "auth": {
+    "adminLogin": "Admin Login",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log In",
+    "logout": "Log Out",
+    "invalidCredentials": "Invalid email or password"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "sessions": "Sessions",
+    "buyers": "Buyers",
+    "accounts": "Admin Accounts",
+    "settings": "Settings"
+  },
+  "home": {
+    "subtitle": "Office lunch ordering system",
+    "openSessions": "Active Sessions",
+    "pastSessions": "Past Sessions",
+    "noSessions": "No sessions yet",
+    "enter": "Enter"
+  },
+  "session": {
+    "whoAreYou": "Your name:",
+    "selectName": "-- Select name --",
+    "new": "Create New Session",
+    "title": "Session title",
+    "create": "Create Session",
+    "close": "Close Session",
+    "reopen": "Reopen",
+    "closeReason": "Reason for closing",
+    "closeReasonRequired": "Please fill in the reason for closing",
+    "status": {
+      "open": "Open",
+      "closed": "Closed"
+    }
+  },
+  "tabs": {
+    "order": "Order",
+    "grouped": "Summary",
+    "history": "History"
+  },
+  "order": {
+    "newOrder": "New Order",
+    "editOrder": "Edit Order",
+    "allOrders": "All Orders",
+    "menuName": "Menu name",
+    "qty": "Qty",
+    "price": "Price",
+    "variants": "Variants (comma separated)",
+    "notes": "Notes",
+    "food": "Food",
+    "drink": "Drink",
+    "addItem": "Add Item",
+    "paymentAmount": "Payment amount",
+    "payment": "Payment",
+    "changeSettled": "Change returned",
+    "confirmDelete": "Delete this order?",
+    "selectBuyerFirst": "Please select your name first",
+    "menuRequired": "Menu name is required"
+  },
+  "grouped": {
+    "title": "Order Summary",
+    "empty": "No orders yet"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No history yet"
+  },
+  "buyer": {
+    "name": "Buyer name",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "confirmDelete": "Delete this buyer?"
+  },
+  "accounts": {
+    "newAdmin": "Add New Admin",
+    "fullName": "Full name",
+    "allFieldsRequired": "All fields are required",
+    "confirmDelete": "Delete this admin?"
+  },
+  "settings": {
+    "language": "Language",
+    "theme": "Color Theme",
+    "theme_orange": "Orange",
+    "theme_blue": "Blue",
+    "theme_green": "Green",
+    "darkMode": "Dark Mode",
+    "enableDarkMode": "Enable dark mode"
+  },
+  "stats": {
+    "participants": "Participants",
+    "food": "Total Food",
+    "drink": "Total Drinks",
+    "spending": "Total Spending",
+    "menuBreakdown": "Menu Breakdown"
+  },
+  "status": {
+    "ordered": "Ordered",
+    "bought": "Bought",
+    "on_delivery": "On Delivery",
+    "arrived": "Arrived",
+    "distributed": "Distributed"
+  }
+}

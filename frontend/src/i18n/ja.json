@@ -1,0 +1,16 @@
+{
+  "common": { "loading": "読み込み中...", "save": "保存", "saving": "保存中...", "cancel": "キャンセル", "delete": "削除", "add": "追加", "edit": "編集", "confirm": "確認", "error": "エラーが発生しました", "refresh": "更新" },
+  "auth": { "adminLogin": "管理者ログイン", "email": "メール", "password": "パスワード", "login": "ログイン", "logout": "ログアウト", "invalidCredentials": "メールまたはパスワードが無効です" },
+  "nav": { "dashboard": "ダッシュボード", "sessions": "セッション", "buyers": "購買者", "accounts": "管理者アカウント", "settings": "設定" },
+  "home": { "subtitle": "オフィスランチ注文システム", "openSessions": "アクティブセッション", "pastSessions": "過去のセッション", "noSessions": "セッションなし", "enter": "入る" },
+  "session": { "whoAreYou": "あなたの名前:", "selectName": "-- 名前を選択 --", "new": "新しいセッションを作成", "title": "セッションタイトル", "create": "セッション作成", "close": "セッションを閉じる", "reopen": "再開", "closeReason": "終了理由", "closeReasonRequired": "終了理由を入力してください", "status": { "open": "オープン", "closed": "クローズ" } },
+  "tabs": { "order": "注文", "grouped": "集計", "history": "履歴" },
+  "order": { "newOrder": "新しい注文", "editOrder": "注文を編集", "allOrders": "全注文", "menuName": "メニュー名", "qty": "数量", "price": "価格", "variants": "バリアント（カンマ区切り）", "notes": "メモ", "food": "食べ物", "drink": "飲み物", "addItem": "アイテムを追加", "paymentAmount": "支払い金額", "payment": "支払い", "changeSettled": "おつり返却済み", "confirmDelete": "この注文を削除しますか？", "selectBuyerFirst": "まず名前を選択してください", "menuRequired": "メニュー名は必須です" },
+  "grouped": { "title": "注文集計", "empty": "注文なし" },
+  "history": { "title": "履歴", "empty": "履歴なし" },
+  "buyer": { "name": "購買者名", "activate": "有効化", "deactivate": "無効化", "confirmDelete": "この購買者を削除しますか？" },
+  "accounts": { "newAdmin": "新しい管理者を追加", "fullName": "フルネーム", "allFieldsRequired": "全てのフィールドが必要です", "confirmDelete": "この管理者を削除しますか？" },
+  "settings": { "language": "言語", "theme": "カラーテーマ", "theme_orange": "オレンジ", "theme_blue": "ブルー", "theme_green": "グリーン", "darkMode": "ダークモード", "enableDarkMode": "ダークモードを有効にする" },
+  "stats": { "participants": "参加者", "food": "食べ物合計", "drink": "飲み物合計", "spending": "合計支出", "menuBreakdown": "メニュー内訳" },
+  "status": { "ordered": "注文済み", "bought": "購入済み", "on_delivery": "配送中", "arrived": "到着済み", "distributed": "配布済み" }
+}

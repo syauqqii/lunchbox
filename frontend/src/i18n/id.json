@@ -1,0 +1,118 @@
+{
+  "common": {
+    "loading": "Memuat...",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "add": "Tambah",
+    "edit": "Edit",
+    "confirm": "Konfirmasi",
+    "error": "Terjadi kesalahan",
+    "refresh": "Segarkan"
+  },
+  "auth": {
+    "adminLogin": "Login Admin",
+    "email": "Email",
+    "password": "Kata Sandi",
+    "login": "Masuk",
+    "logout": "Keluar",
+    "invalidCredentials": "Email atau kata sandi salah"
+  },
+  "nav": {
+    "dashboard": "Dasbor",
+    "sessions": "Sesi",
+    "buyers": "Daftar Pembeli",
+    "accounts": "Akun Admin",
+    "settings": "Pengaturan"
+  },
+  "home": {
+    "subtitle": "Sistem pemesanan makan siang kantor",
+    "openSessions": "Sesi Aktif",
+    "pastSessions": "Sesi Sebelumnya",
+    "noSessions": "Belum ada sesi",
+    "enter": "Masuk"
+  },
+  "session": {
+    "whoAreYou": "Nama kamu:",
+    "selectName": "-- Pilih nama --",
+    "new": "Buat Sesi Baru",
+    "title": "Judul sesi",
+    "create": "Buat Sesi",
+    "close": "Tutup Sesi",
+    "reopen": "Buka Kembali",
+    "closeReason": "Alasan penutupan",
+    "closeReasonRequired": "Harap isi alasan penutupan",
+    "status": {
+      "open": "Aktif",
+      "closed": "Ditutup"
+    }
+  },
+  "tabs": {
+    "order": "Pesanan",
+    "grouped": "Rekap",
+    "history": "Riwayat"
+  },
+  "order": {
+    "newOrder": "Tambah Pesanan",
+    "editOrder": "Edit Pesanan",
+    "allOrders": "Semua Pesanan",
+    "menuName": "Nama menu",
+    "qty": "Qty",
+    "price": "Harga",
+    "variants": "Varian (pisahkan koma)",
+    "notes": "Catatan",
+    "food": "Makanan",
+    "drink": "Minuman",
+    "addItem": "Tambah Item",
+    "paymentAmount": "Jumlah bayar",
+    "payment": "Bayar",
+    "changeSettled": "Kembalian sudah diselesaikan",
+    "confirmDelete": "Yakin hapus pesanan ini?",
+    "selectBuyerFirst": "Pilih namamu terlebih dahulu",
+    "menuRequired": "Nama menu tidak boleh kosong"
+  },
+  "grouped": {
+    "title": "Rekap Pesanan",
+    "empty": "Belum ada pesanan"
+  },
+  "history": {
+    "title": "Riwayat",
+    "empty": "Belum ada riwayat"
+  },
+  "buyer": {
+    "name": "Nama pembeli",
+    "activate": "Aktifkan",
+    "deactivate": "Nonaktifkan",
+    "confirmDelete": "Yakin hapus pembeli ini?"
+  },
+  "accounts": {
+    "newAdmin": "Tambah Admin Baru",
+    "fullName": "Nama lengkap",
+    "allFieldsRequired": "Semua kolom harus diisi",
+    "confirmDelete": "Yakin hapus admin ini?"
+  },
+  "settings": {
+    "language": "Bahasa",
+    "theme": "Tema Warna",
+    "theme_orange": "Oranye",
+    "theme_blue": "Biru",
+    "theme_green": "Hijau",
+    "darkMode": "Mode Gelap",
+    "enableDarkMode": "Aktifkan mode gelap"
+  },
+  "stats": {
+    "participants": "Peserta",
+    "food": "Total Makanan",
+    "drink": "Total Minuman",
+    "spending": "Total Pengeluaran",
+    "menuBreakdown": "Rincian Menu"
+  },
+  "status": {
+    "ordered": "Dipesan",
+    "bought": "Sudah Dibeli",
+    "on_delivery": "Dalam Pengiriman",
+    "arrived": "Sudah Tiba",
+    "distributed": "Sudah Dibagikan"
+  }
+}
